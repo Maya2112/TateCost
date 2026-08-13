@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cd \"c:\\\\Users\\\\MD_21\\\\OneDrive\\\\Escritorio\\\\TateCost\" *)",
+      "mcp__claude_ai_Supabase__list_projects",
+      "mcp__claude_ai_Supabase__execute_sql",
+      "Bash(npm run *)",
+      "Bash(curl -s -o /dev/null -w \"GET / -> %{http_code} \\(redirect to: %{redirect_url}\\)\\\\n\" http://localhost:3000/)",
+      "Bash(curl -s -o /dev/null -w \"GET /login -> %{http_code}\\\\n\" http://localhost:3000/login)"
+    ]
+  }
+}
