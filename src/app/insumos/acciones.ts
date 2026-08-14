@@ -115,7 +115,17 @@ export async function eliminarIngrediente(id: string) {
   const supabase = await crearClienteServidor();
   const { error } = await supabase.from("ingredientes").delete().eq("id", id);
 
-  if (error) throw new Error("No se pudo eliminar el insumo.");
+  if (error) {
+    if (error.code === "23503") {
+      const { data } = await supabase
+        .from("receta_ingredientes")
+        .select("receta_id")
+        .eq("ingrediente_id", id);
+      const numRecetas = new Set((data ?? []).map((fila) => fila.receta_id)).size;
+      throw new Error(`Este insumo está en uso en ${numRecetas} receta(s), no se puede eliminar.`);
+    }
+    throw new Error("No se pudo eliminar el insumo.");
+  }
 
   revalidatePath("/insumos");
   redirect("/insumos");

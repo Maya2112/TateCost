@@ -37,6 +37,7 @@ export function FormularioInsumo({
     ingrediente ? String(ingrediente.merma_pct * 100) : "0",
   );
   const [eliminando, iniciarEliminacion] = useTransition();
+  const [errorEliminar, setErrorEliminar] = useState<string | null>(null);
 
   const costoNeto = useMemo(() => {
     const precio = Number(precioCompra);
@@ -123,6 +124,7 @@ export function FormularioInsumo({
       </p>
 
       {estado?.error && <p className="text-sm text-red-600">{estado.error}</p>}
+      {errorEliminar && <p className="text-sm text-red-600">{errorEliminar}</p>}
 
       <div className="flex gap-3">
         <Boton type="submit" disabled={guardando} className="flex-1">
@@ -138,7 +140,14 @@ export function FormularioInsumo({
                 `¿Eliminar "${ingrediente.nombre}"? Esta acción no se puede deshacer.`,
               );
               if (!confirmado) return;
-              iniciarEliminacion(() => eliminarIngrediente(ingrediente.id));
+              setErrorEliminar(null);
+              iniciarEliminacion(async () => {
+                try {
+                  await eliminarIngrediente(ingrediente.id);
+                } catch (error) {
+                  setErrorEliminar(error instanceof Error ? error.message : "No se pudo eliminar.");
+                }
+              });
             }}
           >
             {eliminando ? "Eliminando..." : "Eliminar"}

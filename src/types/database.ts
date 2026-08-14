@@ -65,6 +65,85 @@ export type Database = {
         }
         Relationships: []
       }
+      receta_ingredientes: {
+        Row: {
+          cantidad_bruta: number
+          id: string
+          ingrediente_id: string | null
+          receta_id: string
+          sub_receta_id: string | null
+          unidad: string
+        }
+        Insert: {
+          cantidad_bruta: number
+          id?: string
+          ingrediente_id?: string | null
+          receta_id: string
+          sub_receta_id?: string | null
+          unidad: string
+        }
+        Update: {
+          cantidad_bruta?: number
+          id?: string
+          ingrediente_id?: string | null
+          receta_id?: string
+          sub_receta_id?: string | null
+          unidad?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "receta_ingredientes_ingrediente_id_fkey"
+            columns: ["ingrediente_id"]
+            isOneToOne: false
+            referencedRelation: "ingredientes"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "receta_ingredientes_receta_id_fkey"
+            columns: ["receta_id"]
+            isOneToOne: false
+            referencedRelation: "recetas"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "receta_ingredientes_sub_receta_id_fkey"
+            columns: ["sub_receta_id"]
+            isOneToOne: false
+            referencedRelation: "recetas"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      recetas: {
+        Row: {
+          actualizado_en: string
+          codigo: string
+          id: string
+          nombre: string
+          rendimiento_cantidad: number
+          rendimiento_unidad: string
+          tipo: string
+        }
+        Insert: {
+          actualizado_en?: string
+          codigo: string
+          id?: string
+          nombre: string
+          rendimiento_cantidad: number
+          rendimiento_unidad: string
+          tipo: string
+        }
+        Update: {
+          actualizado_en?: string
+          codigo?: string
+          id?: string
+          nombre?: string
+          rendimiento_cantidad?: number
+          rendimiento_unidad?: string
+          tipo?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
